@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ cfg.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta.title }}</title>
+  {{ head }}
+  {% if google_verification is defined and google_verification %}
+  <meta name="google-site-verification" content="{{ google_verification }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ url('assets/css/site.css') }}">
+  <link rel="icon" href="{{ url('assets/img/favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ url(routes.home()) }}">
+      <img class="brand-mark" src="{{ url('assets/img/soleil-noir.svg') }}" alt="" width="40" height="40">
+      <span class="brand-name">{{ cfg.site_title }}</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul>
+      {% for item in nav %}
+        <li><a href="{{ url(item.path) }}"{% if active == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">{{ cfg.site_title }}</p>
+      {% if cfg.baseline %}<p class="footer-baseline">{{ cfg.baseline }}</p>{% endif %}
+      {% if cfg.footer_text %}<p>{{ cfg.footer_text }}</p>{% endif %}
+    </div>
+    <ul class="footer-links">
+      {% for p in footer_pages %}<li><a href="{{ url(routes.page(p.slug)) }}">{{ p.title }}</a></li>{% endfor %}
+      {% if cat.actus %}<li><a href="{{ url(routes.actualites()) }}">Actualités</a></li>{% endif %}
+      {% if cfg.contact_email %}<li><a href="mailto:{{ cfg.contact_email }}">Écrire à la maison</a></li>{% endif %}
+    </ul>
+    {% if cfg.amazon_tag %}
+    <p class="footer-disclosure">En tant que Partenaire Amazon, {{ cfg.site_title }} réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+    {% endif %}
+    <p class="footer-credit">Image : Albrecht Dürer, <i>Melencolia I</i>, 1514 (domaine public).</p>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

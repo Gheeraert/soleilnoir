@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Page introuvable</h1>
+  <p class="lead">Cette page s’est égarée, comme l’ange de Dürer au milieu de ses instruments.</p>
+  <p><a class="button-secondary" href="{{ url(routes.home()) }}">Revenir à l’accueil</a>
+     <a class="button-secondary" href="{{ url(routes.catalogue()) }}">Parcourir le catalogue</a></p>
+</div></section>
+{% endblock %}

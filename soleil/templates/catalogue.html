@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import grid with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Catalogue</h1>
+  <p class="lead">{{ cat.books|length }} titre{{ 's' if cat.books|length > 1 }}.</p>
+</div></section>
+<div class="wrap section">
+  <form class="filters" role="search" hidden>
+    <label>Rechercher <input type="search" name="q" placeholder="titre, auteur, mot-clé"></label>
+    <label>Domaine <select name="domaine"><option value="">Tous</option>{% for d in cat.domains %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></label>
+    {% if disciplines %}<label>Discipline <select name="discipline"><option value="">Toutes</option>{% for d in disciplines %}<option value="{{ d|lower }}">{{ d }}</option>{% endfor %}</select></label>{% endif %}
+    {% if years|length > 1 %}<label>Année <select name="annee"><option value="">Toutes</option>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></label>{% endif %}
+    <p class="filters-count" aria-live="polite"></p>
+  </form>
+  {{ grid(cat.books) }}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url('assets/js/catalogue.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import grid with context %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">{{ cfg.site_title }}</p>
+    <h1 class="hero-title">{{ cfg.baseline or "Des livres que l’on ne trouve pas par hasard" }}</h1>
+    {% if cfg.site_description %}<p class="hero-lead">{{ cfg.site_description }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="doors wrap" aria-label="Les domaines">
+  {% for d in cat.domains %}
+  <a class="door door-{{ d.id }}" href="{{ url(routes.domain(d.slug)) }}">
+    <span class="door-name">{{ d.name }}</span>
+    {% if d.accroche %}<span class="door-text">{{ d.accroche }}</span>{% endif %}
+    <span class="door-count">{% if d.books %}{{ d.books|length }} titre{{ 's' if d.books|length > 1 }}{% else %}Premiers titres à paraître{% endif %}</span>
+  </a>
+  {% endfor %}
+</section>
+
+{% if featured %}
+<section class="wrap section">
+  <h2 class="section-title">À découvrir</h2>
+  {{ grid(featured) }}
+  <p class="more"><a href="{{ url(routes.catalogue()) }}">Tout le catalogue</a></p>
+</section>
+{% endif %}
+
+{% if actus %}
+<section class="wrap section news">
+  <h2 class="section-title">Actualités</h2>
+  <ul class="news-list">
+  {% for a in actus %}
+    <li><time>{{ a.date|date_fr }}</time> <strong>{{ a.titre }}</strong>
+      {% if a.book %} — <a href="{{ url(routes.book(a.book.slug)) }}">{{ a.book.titre }}</a>{% endif %}</li>
+  {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ url(routes.actualites()) }}">Toutes les actualités</a></p>
+</section>
+{% endif %}
+{% endblock %}
