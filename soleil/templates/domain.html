@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import grid with context %}
+{% block content %}
+<section class="page-head domain-head domain-{{ domain.id }}">
+  <div class="wrap">
+    <h1>{{ domain.name }}</h1>
+    {% if domain.accroche %}<p class="lead">{{ domain.accroche }}</p>{% endif %}
+    {% if domain.description_md %}<div class="prose">{{ domain.description_md|md }}</div>{% endif %}
+  </div>
+</section>
+<div class="wrap section">
+  {% if domain.collections %}
+  <nav class="chips" aria-label="Collections">
+    {% for c in domain.collections %}<a class="chip" href="{{ url(routes.collection(c.slug)) }}">{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if domain.books %}{{ grid(domain.books) }}{% else %}<p>Les premiers titres paraîtront bientôt.</p>{% endif %}
+</div>
+{% endblock %}

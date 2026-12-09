@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Auteurs</h1></div></section>
+<div class="wrap section">
+  <ul class="author-list">
+  {% for a in cat.authors %}
+    <li><a href="{{ url(routes.author(a.slug)) }}"><span class="author-name">{{ a.nom }}</span>{% if a.prenom %}, {{ a.prenom }}{% endif %}</a>
+      <span class="author-books">{{ a.contributions|length }} titre{{ 's' if a.contributions|length > 1 }}</span></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}

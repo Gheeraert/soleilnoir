@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Actualités</h1></div></section>
+<div class="wrap section">
+{% for a in cat.actus %}
+  <article class="news-item">
+    <h2>{{ a.titre }}</h2>
+    {% if a.date %}<p class="news-date"><time datetime="{{ a.date.isoformat() }}">{{ a.date|date_fr }}</time></p>{% endif %}
+    <div class="prose">{{ a.texte_md|md }}</div>
+    {% if a.book %}<p><a href="{{ url(routes.book(a.book.slug)) }}">{{ a.book.titre }}</a></p>{% endif %}
+    {% if a.lien %}<p><a href="{{ a.lien }}" rel="noopener">En savoir plus</a></p>{% endif %}
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

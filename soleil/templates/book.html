@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cover, grid with context %}
+{% block content %}
+<article class="book wrap" itemscope>
+  <p class="crumbs">
+    {% if book.domain %}<a href="{{ url(routes.domain(book.domain.slug)) }}">{{ book.domain.name }}</a>{% endif %}
+    {% if book.collection %} · <a href="{{ url(routes.collection(book.collection.slug)) }}">{{ book.collection.name }}</a>{% if book.numero_collection %}, n<sup>o</sup> {{ book.numero_collection }}{% endif %}{% endif %}
+  </p>
+  <div class="book-top">
+    <div class="book-cover">{{ cover(book, "large") }}</div>
+    <div class="book-main">
+      <h1 class="book-title">{{ book.titre }}</h1>
+      {% if book.sous_titre %}<p class="book-subtitle">{{ book.sous_titre }}</p>{% endif %}
+      {% if book.authors %}
+      <p class="book-authors">{% for c in book.authors %}<a href="{{ url(routes.author(c.author.slug)) }}">{{ c.author.display_name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+      {% endif %}
+      {% set others = book.secondary_contributions if book.authors else book.contributions %}
+      {% for c in others %}
+      <p class="book-contrib">{{ c.role_label }} <a href="{{ url(routes.author(c.author.slug)) }}">{{ c.author.display_name }}</a></p>
+      {% endfor %}
+      {% if book.accroche %}<p class="book-hook">{{ book.accroche }}</p>{% endif %}
+
+      <section class="buy" aria-labelledby="acheter">
+        <h2 id="acheter" class="buy-title">{% if book.statut == 'a_paraitre' %}À paraître{% if book.date_parution %} le {{ book.date_parution|date_fr }}{% endif %}{% else %}Se procurer ce livre{% endif %}</h2>
+        {% if book.offers %}
+        <ul class="buy-list">
+        {% for o in book.offers %}
+          <li><a class="buy-button{% if loop.first %} buy-primary{% endif %}" href="{{ o.url }}" rel="{{ 'sponsored noopener' if (o.is_amazon and cfg.amazon_tag) else 'noopener' }}" target="_blank">
+            <span class="buy-format">{{ o.format_label }}</span>
+            <span class="buy-channel">sur {{ o.channel_label }}</span>
+            {% if cfg.show_price and o.price is not none %}<span class="buy-price">{{ o.price|price(o.currency) }}</span>{% endif %}
+          </a></li>
+        {% endfor %}
+        </ul>
+        <p class="buy-note">Impression à la demande. Le lien ouvre la boutique dans un nouvel onglet.</p>
+        {% elif book.statut == 'epuise' %}
+        <p>Ce titre est épuisé.</p>
+        {% else %}
+        <p>Ce livre sera bientôt disponible.</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+
+  <div class="book-body">
+    <div class="book-text">
+      {% if book.quatrieme_md %}
+      <section><h2>Présentation</h2><div class="prose">{{ book.quatrieme_md|md }}</div></section>
+      {% endif %}
+      {% if book.extrait_pdf or book.extrait_md %}
+      <section class="excerpt"><h2>Lire un extrait</h2>
+        {% if book.extrait_md %}<div class="prose excerpt-text">{{ book.extrait_md|md }}</div>{% endif %}
+        {% if book.extrait_pdf %}<p><a class="button-secondary" href="{{ url('assets/' ~ book.extrait_pdf) }}">Télécharger les premières pages (PDF)</a></p>{% endif %}
+      </section>
+      {% endif %}
+      {% if book.table_md %}
+      <details class="toc"><summary><h2>Table des matières</h2></summary><div class="prose">{{ book.table_md|md }}</div></details>
+      {% endif %}
+      {% if book.press %}
+      <section class="press"><h2>Ils en parlent</h2>
+        {% for p in book.press %}
+        <blockquote><p>{{ p.extrait }}</p>
+          <footer>{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.source }}</a>{% else %}{{ p.source }}{% endif %}{% if p.date %}, {{ p.date|date_fr('month') }}{% endif %}</footer>
+        </blockquote>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% for c in book.authors %}
+      {% if c.author.bio_md %}
+      <section class="about-author"><h2>{{ c.author.display_name }}</h2><div class="prose">{{ c.author.bio_md|md }}</div></section>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <aside class="book-facts" aria-label="Caractéristiques">
+      <h2>Caractéristiques</h2>
+      <dl>
+        <dt>ISBN</dt><dd>{{ book.id13|isbn }}</dd>
+        {% if book.date_parution %}<dt>Parution</dt><dd>{{ book.date_parution|date_fr }}</dd>{% endif %}
+        {% if book.pages %}<dt>Pages</dt><dd>{{ book.pages }}</dd>{% endif %}
+        {% if book.format_mm %}<dt>Format</dt><dd>{{ book.format_mm }}</dd>{% endif %}
+        {% if book.collection %}<dt>Collection</dt><dd>{{ book.collection.name }}</dd>{% endif %}
+        {% if book.disciplines %}<dt>Disciplines</dt><dd>{{ book.disciplines|join(', ') }}</dd>{% endif %}
+        <dt>Éditeur</dt><dd>{{ cfg.site_title }}</dd>
+      </dl>
+    </aside>
+  </div>
+
+  {% if same_author %}
+  <section class="section related"><h2 class="section-title">Du même auteur</h2>{{ grid(same_author) }}</section>
+  {% endif %}
+  {% if same_collection %}
+  <section class="section related"><h2 class="section-title">Dans la même collection</h2>{{ grid(same_collection) }}</section>
+  {% endif %}
+</article>
+{% endblock %}

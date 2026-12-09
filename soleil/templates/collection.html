@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import grid with context %}
+{% block content %}
+<section class="page-head domain-{{ domain.id }}">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ url(routes.domain(domain.slug)) }}">{{ domain.name }}</a></p>
+    <h1>{{ collection.name }}</h1>
+    {% if collection.description_md %}<div class="prose">{{ collection.description_md|md }}</div>{% endif %}
+  </div>
+</section>
+<div class="wrap section">{{ grid(collection.books) }}</div>
+{% endblock %}

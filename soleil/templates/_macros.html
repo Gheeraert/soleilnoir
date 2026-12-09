@@ -1,0 +1,27 @@
+{% macro cover(book, size="card") %}
+{% if book.cover_file %}
+<img class="cover cover-{{ size }}" src="{{ url(routes.cover(book.cover_file)) }}" alt="{{ book.display_cover_alt }}" loading="lazy">
+{% else %}
+<div class="cover cover-{{ size }} cover-placeholder" role="img" aria-label="{{ book.display_cover_alt }}">
+  <span class="ph-title">{{ book.titre }}</span>
+  {% if book.credit_line %}<span class="ph-author">{{ book.credit_line }}</span>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro card(book) %}
+<article class="card" data-domaine="{{ book.domain_id }}" data-disciplines="{{ book.disciplines|join('|')|lower }}" data-annee="{{ book.year }}" data-texte="{{ (book.titre ~ ' ' ~ book.sous_titre ~ ' ' ~ book.credit_line ~ ' ' ~ book.mots_cles|join(' '))|lower }}">
+  <a class="card-link" href="{{ url(routes.book(book.slug)) }}">
+    {{ cover(book) }}
+    <h3 class="card-title">{{ book.titre }}</h3>
+  </a>
+  {% if book.credit_line %}<p class="card-author">{{ book.credit_line }}</p>{% endif %}
+  {% if book.domain %}<p class="card-domain domain-{{ book.domain_id }}">{{ book.domain.name }}{% if book.statut == 'a_paraitre' %} · à paraître{% endif %}</p>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro grid(books) %}
+<div class="grid">
+{% for b in books %}{{ card(b) }}{% endfor %}
+</div>
+{% endmacro %}

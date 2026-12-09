@@ -1,0 +1,4 @@
+# Dépendances directes du générateur Soleil noir
+openpyxl>=3.1,<4
+Jinja2>=3.1,<4
+Markdown>=3.6,<4

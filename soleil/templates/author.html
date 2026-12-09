@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card with context %}
+{% block content %}
+<section class="page-head"><div class="wrap author-head">
+  {% if author.photo %}<img class="author-photo" src="{{ url(author.photo) }}" alt="{{ author.display_name }}">{% endif %}
+  <div>
+    <p class="crumbs"><a href="{{ url(routes.authors_index()) }}">Auteurs</a></p>
+    <h1>{{ author.display_name }}</h1>
+    {% if author.site_web %}<p><a href="{{ author.site_web }}" rel="noopener">Site personnel</a></p>{% endif %}
+  </div>
+</div></section>
+<div class="wrap section">
+  {% if author.bio_md %}<div class="prose">{{ author.bio_md|md }}</div>{% endif %}
+  <h2 class="section-title">Chez {{ cfg.site_title }}</h2>
+  <div class="grid">{% for b, role in author.contributions %}{{ card(b) }}{% endfor %}</div>
+</div>
+{% endblock %}
